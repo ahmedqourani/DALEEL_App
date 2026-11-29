@@ -1,3 +1,4 @@
+
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -9,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:swap_app/main.dart';
 import 'package:swap_app/app.dart';
+import 'package:swap_app/core/widgets/app_bottom_bar.dart';
 import 'package:swap_app/providers/auth_provider.dart';
 import 'package:swap_app/providers/listings_provider.dart';
 import 'package:swap_app/services/session_streams.dart' show DemoStore;
@@ -42,9 +44,9 @@ void main() {
     expect(listings.applySearch(await listings.watchAvailable().first), isEmpty);
     await auth.signOut();expect(auth.uid, isNull);auth.dispose();listings.dispose();
   });
-  final routes = <String>['onboarding','login','signUp','forgotPassword','resetEmailSent'];
+  final routes = <String>['onboarding','login','signUp','forgotPassword','resetEmailSent','home','categories','categoryListings','search','listingDetails','addListing','myListings','swapRequestSent','editProfile','rateUser'];
   for(final name in routes) {
-    testWidgets('stage 2 named route $name', (tester) async {
+    testWidgets('stage 4 named route $name', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -81,14 +83,23 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.text('الجزء ده لسه في مرحلة تالية'), findsNothing);
-      final captureName = switch (2) {2=>'onboarding',3=>'home',4=>'listingDetails',_=>'chatRoom'};
+      final captureName = switch (4) {2=>'onboarding',3=>'home',4=>'listingDetails',_=>'chatRoom'};
       if(name == captureName) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage();
           final data = await image.toByteData(format: ui.ImageByteFormat.png);
-          await File('build/team-stage-2.png').writeAsBytes(data!.buffer.asUint8List());
+          await File('build/team-stage-4.png').writeAsBytes(data!.buffer.asUint8List());
           image.dispose();
         });
+      }
+      if(name == 'home') {
+        final bar = tester.widget<AppBottomBar>(find.byType(AppBottomBar));
+        for(final index in [2, 0]) {
+          bar.onSelected(index);
+          for(var n=0;n<4;n++) {await tester.pump(const Duration(seconds:1));}
+          expect(tester.takeException(), isNull);
+          expect(find.text('الجزء ده لسه في مرحلة تالية'), findsNothing);
+        }
       }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds:2));
