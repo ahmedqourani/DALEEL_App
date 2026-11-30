@@ -18,24 +18,19 @@ import 'features/auth/screens/splash_screen.dart';
 
 import 'features/home/screens/categories_screen.dart';
 import 'features/home/screens/category_listings_screen.dart';
-
+import 'features/home/screens/search_screen.dart';
 import 'features/home/screens/shell_screen.dart';
+import 'features/listings/screens/add_listing_screen.dart';
+import 'features/listings/screens/listing_details_screen.dart';
+import 'features/listings/screens/my_listings_screen.dart';
+import 'features/profile/screens/edit_profile_screen.dart';
+
+import 'features/profile/screens/rate_user_screen.dart';
 
 
 
+import 'features/requests/screens/swap_request_sent_screen.dart';
 
-
-
-
-
-
-
-
-/// ---------------------------------------------------------------------------
-/// DalilApp - the root widget.
-/// Arabic RTL app (locale ar), theme from AppTheme, named routes only.
-/// Every route in the app is declared here in onGenerateRoute.
-/// ---------------------------------------------------------------------------
 class DalilApp extends StatelessWidget {
   const DalilApp({super.key});
 
@@ -53,7 +48,6 @@ class DalilApp extends StatelessWidget {
         darkTheme: AppTheme.dark,
         themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
 
-        // ---- Arabic RTL setup ----
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
         localizationsDelegates: const [
@@ -62,7 +56,6 @@ class DalilApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
         ],
 
-        // ---- Named routes (Navigator.pushNamed everywhere) ----
         initialRoute: AppRoutes.splash,
         onGenerateRoute: (settings) {
           switch (settings.name) {
@@ -85,29 +78,29 @@ class DalilApp extends StatelessWidget {
             case AppRoutes.categoryListings:
               return _page(const CategoryListingsScreen(), settings);
             case AppRoutes.search:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const SearchScreen(), settings);
             case AppRoutes.listingDetails:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const ListingDetailsScreen(), settings);
             case AppRoutes.addListing:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const AddListingScreen(), settings);
             case AppRoutes.myListings:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const MyListingsScreen(), settings);
             case AppRoutes.sendSwapRequest:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.requestDetails:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.swapRequestSent:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const SwapRequestSentScreen(), settings);
             case AppRoutes.chats:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.chatRoom:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.editProfile:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const EditProfileScreen(), settings);
             case AppRoutes.userProfile:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.rateUser:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const RateUserScreen(), settings);
             case AppRoutes.notifications:
               return _page(const _PendingStageScreen(), settings);
             case AppRoutes.notFound:
@@ -120,16 +113,11 @@ class DalilApp extends StatelessWidget {
     );
   }
 
-  /// Wrap a screen in a route, carrying any arguments along.
   static MaterialPageRoute _page(Widget screen, RouteSettings settings) {
     return MaterialPageRoute(builder: (_) => screen, settings: settings);
   }
 }
 
-/// ---------------------------------------------------------------------------
-/// NotFoundScreen - styled after the Figma "Not Found" frame.
-/// Shown for unknown routes and empty search results.
-/// ---------------------------------------------------------------------------
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});
 
