@@ -14,8 +14,8 @@ import 'features/auth/screens/login_screen.dart';
 import 'features/auth/screens/onboarding_screen.dart';
 import 'features/auth/screens/signup_screen.dart';
 import 'features/auth/screens/splash_screen.dart';
-
-
+import 'features/chat/screens/chat_room_screen.dart';
+import 'features/chat/screens/chats_screen.dart';
 import 'features/home/screens/categories_screen.dart';
 import 'features/home/screens/category_listings_screen.dart';
 import 'features/home/screens/search_screen.dart';
@@ -24,11 +24,11 @@ import 'features/listings/screens/add_listing_screen.dart';
 import 'features/listings/screens/listing_details_screen.dart';
 import 'features/listings/screens/my_listings_screen.dart';
 import 'features/profile/screens/edit_profile_screen.dart';
-
+import 'features/profile/screens/notifications_screen.dart';
 import 'features/profile/screens/rate_user_screen.dart';
-
-
-
+import 'features/profile/screens/user_profile_screen.dart';
+import 'features/requests/screens/request_details_screen.dart';
+import 'features/requests/screens/send_swap_request_screen.dart';
 import 'features/requests/screens/swap_request_sent_screen.dart';
 
 class DalilApp extends StatelessWidget {
@@ -86,23 +86,23 @@ class DalilApp extends StatelessWidget {
             case AppRoutes.myListings:
               return _page(const MyListingsScreen(), settings);
             case AppRoutes.sendSwapRequest:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const SendSwapRequestScreen(), settings);
             case AppRoutes.requestDetails:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const RequestDetailsScreen(), settings);
             case AppRoutes.swapRequestSent:
               return _page(const SwapRequestSentScreen(), settings);
             case AppRoutes.chats:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const ChatsScreen(), settings);
             case AppRoutes.chatRoom:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const ChatRoomScreen(), settings);
             case AppRoutes.editProfile:
               return _page(const EditProfileScreen(), settings);
             case AppRoutes.userProfile:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const UserProfileScreen(), settings);
             case AppRoutes.rateUser:
               return _page(const RateUserScreen(), settings);
             case AppRoutes.notifications:
-              return _page(const _PendingStageScreen(), settings);
+              return _page(const NotificationsScreen(), settings);
             case AppRoutes.notFound:
               return _page(const NotFoundScreen(), settings);
             default:
@@ -158,12 +158,4 @@ class NotFoundScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-// Temporary route destination, not a finished feature screen.
-class _PendingStageScreen extends StatelessWidget {
-  const _PendingStageScreen();
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(), body: const Center(child: Text('الجزء ده لسه في مرحلة تالية')));
 }
