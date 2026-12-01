@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "1071219045127",
+    "project_id": "dalil-fc07d",
+    "storage_bucket": "dalil-fc07d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071219045127:android:f4ba294f910cbaacb80ba2",
+        "android_client_info": {
+          "package_name": "com.swapit.swap_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1071219045127-klra2b457eef5selsartk51d8sufe4h9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.swapit.swap_app",
+            "certificate_hash": "99ec70d212989df946249177308ff2bb3cb7abb1"
+          }
+        },
+        {
+          "client_id": "1071219045127-r61emjuknop3pugcbevdmct8dejv532q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.swapit.swap_app",
+            "certificate_hash": "cf10fc40eaf944fba8d1505fd6f1acf3f3d3bc16"
+          }
+        },
+        {
+          "client_id": "1071219045127-ghiatdcc9snke2dt7q0lebl62mjo5r3b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7N4eng8B6IB89ldRnaSvrKZOJbdQsExs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1071219045127-ghiatdcc9snke2dt7q0lebl62mjo5r3b.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1071219045127-sfv83so325030hajrjha17eo00qbqie6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.swapit.swapApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
