@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// Shared low-cost solid surface with a subtle press response.
-/// Retains its public API so existing screens inherit the same surface style.
 class GlassContainer extends StatefulWidget {
   final Widget child;
   final double radius;
   final EdgeInsetsGeometry? padding;
 
-  /// White fill strength: higher = more solid, lower = more see-through.
   final double opacity;
   final VoidCallback? onTap;
 
@@ -70,7 +67,6 @@ class _GlassContainerState extends State<GlassContainer> {
   }
 }
 
-/// Soft olive ripple used on glass surfaces.
 class AppGlassSplash {
   AppGlassSplash._();
   static const Color color = Color.fromRGBO(7, 94, 107, 0.12);

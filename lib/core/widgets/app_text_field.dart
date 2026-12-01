@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// ---------------------------------------------------------------------------
-/// AppTextField - white rounded field matching the Figma inputs.
-/// Wraps TextFormField with the app's decoration and a label above it.
-/// ---------------------------------------------------------------------------
 class AppTextField extends StatelessWidget {
   final String label;
   final String? hint;
@@ -33,7 +29,6 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Field label, small and dark.
         Text(label, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 6),
         TextFormField(

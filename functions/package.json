@@ -1,0 +1,11 @@
+{
+  "name": "functions",
+  "description": "Dalil FCM notification sender (optional)",
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.1.0"
+  },
+  "engines": { "node": "20" },
+  "private": true
+}

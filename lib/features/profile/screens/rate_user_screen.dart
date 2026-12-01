@@ -28,7 +28,6 @@ class _RateUserScreenState extends State<RateUserScreen> {
     final isOwner = r.ownerId == uid;
     final review = Review(
       id: '',
-      // Rate the other side of the swap.
       targetUserId: isOwner ? r.requesterId : r.ownerId,
       authorId: uid,
       authorName: auth.profile?.name ?? '',

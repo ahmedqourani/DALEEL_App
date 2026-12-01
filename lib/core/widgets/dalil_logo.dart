@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Approved two-tone swap mark. Coordinates match the selected identity board.
 class DalilLogo extends StatelessWidget {
   final double size;
   const DalilLogo({super.key, this.size = 84});

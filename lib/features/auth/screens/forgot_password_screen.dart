@@ -8,9 +8,6 @@ import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../providers/auth_provider.dart';
 
-/// ---------------------------------------------------------------------------
-/// ForgotPasswordScreen - enter email, get a reset link (Firebase sends it).
-/// ---------------------------------------------------------------------------
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -76,11 +73,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 }
 
-/// ---------------------------------------------------------------------------
-/// ResetEmailSentScreen - styled after the Figma "Verification" screen:
-/// olive envelope icon, title, explanation, back-to-login button.
-/// (Firebase reset uses an email link, so no code entry is needed.)
-/// ---------------------------------------------------------------------------
 class ResetEmailSentScreen extends StatelessWidget {
   const ResetEmailSentScreen({super.key});
 

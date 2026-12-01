@@ -48,8 +48,3 @@ google-services.json
 # iOS Firebase configuration is supplied locally or through the CI environment.
 ios/Runner/GoogleService-Info.plist
 ios/Flutter/DalilFirebase.xcconfig
-
-__pycache__/
-*.jks
-*.keystore
-/android/key.properties

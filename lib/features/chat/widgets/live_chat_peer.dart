@@ -55,7 +55,6 @@ class _LiveChatPeerState extends State<LiveChatPeer> {
 
   @override
   Widget build(BuildContext context) => StreamBuilder<AppUser?>(
-    // Reset the old snapshot when the peer or account changes.
     key: ValueKey((_viewerUid, _peerId)),
     stream: _profile,
     builder: (context, snapshot) {

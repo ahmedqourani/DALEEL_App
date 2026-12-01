@@ -4,19 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_sizes.dart';
 
-/// ---------------------------------------------------------------------------
-/// PrimaryButton - the olive pill button used across the app.
-/// Pass [busy] to show a spinner instead of the label while saving.
-/// ---------------------------------------------------------------------------
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final bool busy;
 
-  /// Explicit opt-in for the small set of important commit/account actions.
   final bool haptic;
 
-  /// Set true for destructive actions (red, e.g. Log out).
   final bool danger;
 
   const PrimaryButton({

@@ -132,7 +132,6 @@ class RequestDetailsScreen extends StatelessWidget {
                   label: AppStrings.chats,
                   onPressed: () async {
                     try {
-                      // Creates the chat if it does not exist yet.
                       final chat = await chats.getOrCreateChat(
                         requestId: r.id,
                         ownerId: r.ownerId,

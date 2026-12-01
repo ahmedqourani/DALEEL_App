@@ -24,14 +24,9 @@ import '../../../providers/listings_provider.dart';
 import '../../../providers/misc_providers.dart';
 import '../../../providers/theme_provider.dart';
 
-/// ---------------------------------------------------------------------------
-/// HomeScreen - the landing tab: greeting, search bar, promo banner,
-/// categories row and a "Recently added" grid. Matches the Figma Home frame.
-/// ---------------------------------------------------------------------------
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  // One icon per category (same order as AppStrings.categoryList).
   static const _categoryIcons = [
     Icons.menu_book_outlined,
     Icons.edit_note,
@@ -58,7 +53,6 @@ class HomeScreen extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.all(AppSizes.pagePadding),
               children: [
-                // Greeting + notification bell.
                 Row(
                   children: [
                     const DalilLogo(size: 42),
@@ -71,7 +65,6 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Dark-mode toggle, then the bell with its red badge.
                     PressFeedback(
                       child: Builder(
                         builder: (buttonContext) => IconButton(
@@ -110,7 +103,6 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                     ),
-                    // Bell with a red unread-count badge.
                     StreamBuilder<List<AppNotification>>(
                       stream: context
                           .read<ProfileProvider>()
@@ -145,7 +137,6 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSizes.sm),
 
-                // Search bar (tapping it opens the Search screen), frosted.
                 TourTarget(
                   step: 1,
                   title: 'دور على اللي محتاجه',
@@ -172,7 +163,6 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSizes.md),
 
-                // Promo banner (olive, from the Figma).
                 Container(
                   padding: const EdgeInsets.all(AppSizes.md),
                   decoration: BoxDecoration(
@@ -199,14 +189,12 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSizes.lg),
 
-                // Categories row.
                 SectionHeader(
                   title: AppStrings.categories,
                   onViewAll: () =>
                       Navigator.pushNamed(context, AppRoutes.categories),
                 ),
                 const SizedBox(height: AppSizes.sm),
-                // Real category filters, including Other. Only the header opens all categories.
                 SizedBox(
                   height: 88,
                   child: ListView.separated(
@@ -245,7 +233,6 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSizes.lg),
 
-                // Recently added grid.
                 const SectionHeader(title: AppStrings.recentlyAdded),
                 const SizedBox(height: AppSizes.sm),
                 if (snap.connectionState == ConnectionState.waiting)
@@ -325,7 +312,6 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// Small helper so detail photos render the same everywhere.
 class ListingImage extends StatelessWidget {
   final String url;
   final double height;

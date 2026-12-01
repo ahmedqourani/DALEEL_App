@@ -1,18 +1,18 @@
-// UI-only data contract. Replaced by production model in stage 06.
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Chat {
   final String id;
   final String requestId;
   final List<String> participantIds;
 
-    final Map<String, String> participantNames;
+  final Map<String, String> participantNames;
 
   final String lastMessage;
   final DateTime lastMessageAt;
   final String lastSenderId;
   final Map<String, DateTime> readAt;
 
-    String? peerIdFor(String viewerUid) => viewerUid.isEmpty
+  String? peerIdFor(String viewerUid) => viewerUid.isEmpty
       ? null
       : participantIds
             .where((id) => id.isNotEmpty && id != viewerUid)
@@ -39,14 +39,30 @@ class Chat {
     this.readAt = const {},
   });
 
-
+  factory Chat.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return Chat(
+      id: doc.id,
+      requestId: d['requestId'] ?? '',
+      participantIds: List<String>.from(d['participantIds'] ?? []),
+      participantNames: Map<String, String>.from(d['participantNames'] ?? {}),
+      lastMessage: d['lastMessage'] ?? '',
+      lastSenderId: d['lastSenderId'] as String? ?? '',
+      readAt: {
+        for (final e in (d['readAt'] as Map<String, dynamic>? ?? {}).entries)
+          if (e.value is Timestamp) e.key: (e.value as Timestamp).toDate(),
+      },
+      lastMessageAt:
+          (d['lastMessageAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
 
   Map<String, dynamic> toMap() => {
     'requestId': requestId,
     'participantIds': participantIds,
     'participantNames': participantNames,
     'lastMessage': lastMessage,
-    'lastMessageAt': lastMessageAt,
+    'lastMessageAt': Timestamp.fromDate(lastMessageAt),
   };
 }
 
@@ -63,5 +79,13 @@ class ChatMessage {
     required this.createdAt,
   });
 
-
+  factory ChatMessage.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return ChatMessage(
+      id: doc.id,
+      senderId: d['senderId'] ?? '',
+      text: d['text'] ?? '',
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
 }

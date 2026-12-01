@@ -11,11 +11,6 @@ import '../../requests/screens/swap_requests_screen.dart';
 import '../../favorites/screens/favorites_screen.dart';
 import '../../profile/screens/profile_screen.dart';
 
-/// ---------------------------------------------------------------------------
-/// ShellScreen - the bottom navigation shell (Home / Requests / Favorites /
-/// Profile), styled like the Figma's light-olive pill nav bar.
-/// A floating "+" button opens Add Listing from any tab.
-/// ---------------------------------------------------------------------------
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key});
 
@@ -121,7 +116,6 @@ class _ShellScreenState extends State<ShellScreen> with RouteAware {
     });
   }
 
-  // One screen per tab; they stay alive while switching.
   static const _tabs = [
     HomeScreen(),
     SwapRequestsScreen(),
@@ -135,8 +129,6 @@ class _ShellScreenState extends State<ShellScreen> with RouteAware {
       targets: _targets,
       replay: _replay,
       child: Scaffold(
-        // Palette blobs sit behind the tabs so the glass surfaces have
-        // something soft to blur over.
         body: Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: IndexedStack(
@@ -151,7 +143,6 @@ class _ShellScreenState extends State<ShellScreen> with RouteAware {
           ),
         ),
 
-        // Dedicated bottom action area: the add button cannot cover listings.
         bottomNavigationBar: AppBottomBar(
           index: _index,
           onSelected: (index) => setState(() => _index = index),

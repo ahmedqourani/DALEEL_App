@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_theme.dart';
 
-/// The full dock, including the raised half of the FAB, occupies layout
-/// space. Scrolling content ends above it instead of underneath the button.
 class AppBottomBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelected;

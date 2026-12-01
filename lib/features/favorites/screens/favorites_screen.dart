@@ -14,10 +14,6 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/listings_provider.dart';
 import '../../../providers/misc_providers.dart';
 
-/// ---------------------------------------------------------------------------
-/// FavoritesScreen - the heart-tab. Shows only listings the user marked,
-/// matching the Figma "Favorite Page" grid.
-/// ---------------------------------------------------------------------------
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 

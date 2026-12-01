@@ -1,8 +1,3 @@
-/// ---------------------------------------------------------------------------
-/// AppRoutes - every named route in the app.
-/// Navigation is always done with Navigator.pushNamed(context, AppRoutes.x),
-/// as required by the project spec (no go_router).
-/// ---------------------------------------------------------------------------
 class AppRoutes {
   AppRoutes._();
 
@@ -13,7 +8,6 @@ class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String resetEmailSent = '/reset-email-sent';
 
-  /// Shell screen holding the bottom navigation bar.
   static const String home = '/home';
   static const String categories = '/categories';
   static const String categoryListings = '/category-listings';

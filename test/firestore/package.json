@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node -e \"require('fs').copyFileSync('../../firestore.rules','firestore.rules')\" && firebase emulators:exec --only firestore --project demo-dalil-test \"node complete_rules.cjs && node rating_rules.cjs && node write_audit.cjs && node chat_rules.cjs\""
+  },
+  "devDependencies": {
+    "firebase-tools": "14.27.0",
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.10.0"
+  }
+}

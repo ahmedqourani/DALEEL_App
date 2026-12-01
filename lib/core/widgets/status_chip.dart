@@ -11,7 +11,6 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Color per status.
     final (Color bg, String label) = switch (status) {
       SwapStatus.pending => (AppColors.warning, AppStrings.statusPending),
       SwapStatus.accepted => (AppColors.success, AppStrings.statusAccepted),

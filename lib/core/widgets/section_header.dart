@@ -4,9 +4,6 @@ import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_theme.dart';
 
-/// ---------------------------------------------------------------------------
-/// SectionHeader - bold section title with an optional "View all" action.
-/// ---------------------------------------------------------------------------
 class SectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onViewAll;
@@ -48,9 +45,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// ---------------------------------------------------------------------------
-/// EmptyState - centered icon + message for empty lists / no results.
-/// ---------------------------------------------------------------------------
 class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;

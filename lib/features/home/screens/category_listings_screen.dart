@@ -12,10 +12,6 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/listings_provider.dart';
 import '../../../providers/misc_providers.dart';
 
-/// ---------------------------------------------------------------------------
-/// CategoryListingsScreen - 2-column grid of listings in one category.
-/// Opened with the category name as a route argument.
-/// ---------------------------------------------------------------------------
 class CategoryListingsScreen extends StatelessWidget {
   const CategoryListingsScreen({super.key});
 

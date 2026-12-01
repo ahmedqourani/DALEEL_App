@@ -33,7 +33,23 @@ class _AddListingScreenState extends State<AddListingScreen> {
   String _condition = AppStrings.conditionList[1];
   final List<File> _photos = [];
 
+  static const _maxPhotos = 3;
+
+  String get _leftText {
+    final left = _maxPhotos - _photos.length;
+    if (left <= 0) return 'اكتملت الصور الثلاث';
+    if (left == 1) return 'فاضل لك صورة واحدة';
+    if (left == 2) return 'فاضل لك صورتين';
+    return 'تقدر تضيف حتى 3 صور';
+  }
+
   Future<void> _pickPhoto() async {
+    if (_photos.length >= _maxPhotos) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('الحد الأقصى 3 صور، مينفعش ترفع أكتر')),
+      );
+      return;
+    }
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
       builder: (_) => SafeArea(
@@ -55,9 +71,32 @@ class _AddListingScreenState extends State<AddListingScreen> {
       ),
     );
     if (source == null) return;
-    final picked = await _picker.pickImage(source: source, imageQuality: 80);
-    if (picked != null) {
-      setState(() => _photos.add(File(picked.path)));
+    final room = _maxPhotos - _photos.length;
+    if (room <= 0) return;
+    final List<XFile> picked;
+    if (source == ImageSource.gallery && room > 1) {
+      picked = await _picker.pickMultiImage(
+        imageQuality: 70,
+        maxWidth: 1280,
+        limit: room,
+      );
+    } else {
+      final one = await _picker.pickImage(
+        source: source,
+        imageQuality: 70,
+        maxWidth: 1280,
+      );
+      picked = one == null ? [] : [one];
+    }
+    if (picked.isNotEmpty) {
+      setState(() {
+        _photos.addAll(picked.take(room).map((x) => File(x.path)));
+      });
+      if (picked.length > room && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('الحد الأقصى 3 صور، ضفنا المتاح بس')),
+        );
+      }
     }
   }
 
@@ -160,6 +199,11 @@ class _AddListingScreenState extends State<AddListingScreen> {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              Text(
+                _leftText,
+                style: text.bodySmall?.copyWith(color: AppColors.primary),
               ),
               const SizedBox(height: AppSizes.md),
               AppTextField(

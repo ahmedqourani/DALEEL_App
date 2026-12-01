@@ -5,8 +5,6 @@ import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import '../../providers/theme_provider.dart';
 
-/// A bounded, temporary screenshot of the old theme reveals the live new theme.
-/// No third-party theme owner: the original provider still persists dark_mode.
 class ThemeReveal extends StatefulWidget {
   const ThemeReveal({super.key, required this.child});
   final Widget child;
@@ -62,7 +60,6 @@ class _ThemeRevealState extends State<ThemeReveal>
             ? boundary.size.center(Offset.zero)
             : button.localToGlobal(button.size.center(Offset.zero)) -
                   boundary.localToGlobal(Offset.zero);
-        // At most one logical-pixel image, about 1 MB on a 360x800 phone.
         final image = await boundary.toImage(pixelRatio: 1);
         if (!mounted) {
           image.dispose();
@@ -79,9 +76,7 @@ class _ThemeRevealState extends State<ThemeReveal>
       await _controller.forward(from: 0).orCancel;
       await persistence;
     } on TickerCanceled {
-      // Disposal cancels an active reveal.
     } catch (_) {
-      // A screenshot is optional. Never lose the actual theme preference.
       if (!changed && mounted) {
         await theme.toggle();
       }
