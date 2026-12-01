@@ -1,4 +1,3 @@
-
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -44,9 +43,9 @@ void main() {
     expect(listings.applySearch(await listings.watchAvailable().first), isEmpty);
     await auth.signOut();expect(auth.uid, isNull);auth.dispose();listings.dispose();
   });
-  final routes = <String>['onboarding','login','signUp','forgotPassword','resetEmailSent','home','categories','categoryListings','search','listingDetails','addListing','myListings','swapRequestSent','editProfile','rateUser'];
+  final routes = <String>['onboarding','login','signUp','forgotPassword','resetEmailSent','home','categories','categoryListings','search','listingDetails','addListing','myListings','sendSwapRequest','requestDetails','swapRequestSent','chats','chatRoom','editProfile','userProfile','rateUser','notifications'];
   for(final name in routes) {
-    testWidgets('stage 4 named route $name', (tester) async {
+    testWidgets('stage 5 named route $name', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -83,18 +82,18 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.text('الجزء ده لسه في مرحلة تالية'), findsNothing);
-      final captureName = switch (4) {2=>'onboarding',3=>'home',4=>'listingDetails',_=>'chatRoom'};
+      final captureName = switch (5) {2=>'onboarding',3=>'home',4=>'listingDetails',_=>'chatRoom'};
       if(name == captureName) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage();
           final data = await image.toByteData(format: ui.ImageByteFormat.png);
-          await File('build/team-stage-4.png').writeAsBytes(data!.buffer.asUint8List());
+          await File('build/team-stage-5.png').writeAsBytes(data!.buffer.asUint8List());
           image.dispose();
         });
       }
       if(name == 'home') {
         final bar = tester.widget<AppBottomBar>(find.byType(AppBottomBar));
-        for(final index in [2, 0]) {
+        for(final index in [2, 1, 3, 0]) {
           bar.onSelected(index);
           for(var n=0;n<4;n++) {await tester.pump(const Duration(seconds:1));}
           expect(tester.takeException(), isNull);
