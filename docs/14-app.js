@@ -1,0 +1,9 @@
+document.querySelectorAll("img[data-shot]").forEach(i=>i.src=DALEEL_SHOTS[+i.dataset.shot]);
+
+const photos=Array.from(document.querySelectorAll('[data-photo] img')),dialog=document.querySelector('dialog'),photo=document.getElementById('modal-photo'),count=document.getElementById('count'),previous=document.getElementById('previous'),next=document.getElementById('next');let index=0,lastFocus=null;function show(i){index=i;photo.src=photos[i].src;photo.alt=photos[i].alt;count.textContent=`${i+1} من ${photos.length}`;previous.disabled=i===0;next.disabled=i===photos.length-1;}document.querySelectorAll('[data-photo]').forEach((b,i)=>b.addEventListener('click',()=>{lastFocus=b;show(i);dialog.showModal();document.body.style.overflow='hidden';}));function close(){dialog.close();document.body.style.overflow='';lastFocus?.focus();}document.getElementById('close').onclick=close;dialog.addEventListener('cancel',()=>{document.body.style.overflow='';lastFocus?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});previous.onclick=()=>{if(index>0)show(index-1)};next.onclick=()=>{if(index<photos.length-1)show(index+1)};dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&index<photos.length-1)show(index+1);if(e.key==='ArrowRight'&&index>0)show(index-1);});
+
+
+document.documentElement.classList.add('js');
+document.querySelectorAll('.dalil-feature,.dalil-section>h2,.dalil-section-label,.dalil-gallery,.dalil-release,.dalil-caption').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
