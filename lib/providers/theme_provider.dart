@@ -1,11 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// ---------------------------------------------------------------------------
-/// ThemeProvider - light/dark toggle for the whole app.
-/// The choice is persisted with SharedPreferences, so the app reopens in
-/// the same mode the user left it in.
-/// ---------------------------------------------------------------------------
 class ThemeProvider extends ChangeNotifier {
   static const _key = 'dark_mode';
 

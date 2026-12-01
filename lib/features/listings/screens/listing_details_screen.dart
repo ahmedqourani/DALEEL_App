@@ -102,10 +102,17 @@ class ListingDetailsScreen extends StatelessWidget {
                     tag:
                         (args is ListingDetailsArgs ? args.heroTag : null) ??
                         'listing-photo-${l.id}',
-                    child: ListingImage(
-                      url: l.images.isEmpty ? '' : l.images.first,
-                      height: 300,
-                    ),
+                    child: l.images.length < 2
+                        ? ListingImage(
+                            url: l.images.isEmpty ? '' : l.images.first,
+                            height: 300,
+                          )
+                        : PageView(
+                            children: [
+                              for (final u in l.images)
+                                ListingImage(url: u, height: 300),
+                            ],
+                          ),
                   ),
                 ),
               ),
@@ -220,7 +227,6 @@ class ListingDetailsScreen extends StatelessWidget {
               ),
             ],
           ),
-          // Chat is hidden on your own listing.
           bottomNavigationBar: isOwner
               ? null
               : SafeArea(

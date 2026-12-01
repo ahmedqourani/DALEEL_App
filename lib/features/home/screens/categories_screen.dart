@@ -6,14 +6,9 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/glass_container.dart';
 
-/// ---------------------------------------------------------------------------
-/// CategoriesScreen - "Shop by category" list, matching the Figma frame:
-/// frosted-glass rounded rows with an icon and the category name.
-/// ---------------------------------------------------------------------------
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
 
-  // One icon per category (same order as AppStrings.categoryList).
   static const _icons = [
     Icons.menu_book_outlined,
     Icons.edit_note,

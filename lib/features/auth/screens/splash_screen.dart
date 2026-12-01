@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_routes.dart';
 import '../../../providers/auth_provider.dart';
 
-/// Vector-drawn brand screen while the auth state settles.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 

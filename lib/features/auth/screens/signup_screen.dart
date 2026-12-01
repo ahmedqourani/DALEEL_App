@@ -8,10 +8,6 @@ import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../providers/auth_provider.dart';
 
-/// ---------------------------------------------------------------------------
-/// SignUpScreen - "Create New Account": name, email, password, confirm,
-/// olive Create Account button + Google button, matching the Figma layout.
-/// ---------------------------------------------------------------------------
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 

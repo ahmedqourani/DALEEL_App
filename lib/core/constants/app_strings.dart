@@ -1,19 +1,13 @@
-/// ---------------------------------------------------------------------------
-/// AppStrings - every user-facing string in the app (Arabic, RTL).
-/// Code identifiers stay English; only these values are shown to users.
-/// Change a sentence here and it changes everywhere in the app.
-/// ---------------------------------------------------------------------------
 class AppStrings {
   AppStrings._();
 
-  // ---- App ----
   static const String appName = 'دليل';
   static const String tagline = 'بدّل اللي عندك باللي محتاجه';
 
-  // Demo only. The real client configuration arrives in stage 06.
-  static const String googleServerClientId = '';
+  // Web client ID from google-services.json (client_type 3).
+  static const String googleServerClientId =
+      '1071219045127-ghiatdcc9snke2dt7q0lebl62mjo5r3b.apps.googleusercontent.com';
 
-  // ---- Onboarding ----
   static const String onboardingTitle1 = 'بدّل.. متشتريش';
   static const String onboardingBody1 =
       'تبادل الكتب والأدوات والأجهزة مع طلبة في حرمك الجامعي، من غير فلوس.';
@@ -27,7 +21,6 @@ class AppStrings {
   static const String getStarted = 'يلا نبدأ';
   static const String skip = 'تخطي';
 
-  // ---- Auth ----
   static const String login = 'تسجيل الدخول';
   static const String loginSubtitle =
       'سجّل دخولك وابدأ التبديل مع الطلبة اللي حواليك';
@@ -53,13 +46,11 @@ class AppStrings {
   static const String noAccount = 'لسه ماعندكش حساب؟ ';
   static const String haveAccount = 'عندك حساب بالفعل؟ ';
 
-  // ---- Validation messages ----
   static const String fieldRequired = 'الحقل ده مطلوب';
   static const String invalidEmail = 'اكتب بريد إلكتروني صحيح';
   static const String shortPassword = 'كلمة المرور لازم تكون 6 حروف على الأقل';
   static const String passwordsDontMatch = 'كلمتا المرور مش متطابقتين';
 
-  // ---- Home ----
   static const String searchHint = 'دوّر على حاجة...';
   static const String categories = 'الأقسام';
   static const String viewAll = 'عرض الكل';
@@ -70,7 +61,6 @@ class AppStrings {
       'بدّل الكتب والأدوات مع زمايلك في الجامعة من غير أي فلوس';
   static const String hiGreeting = 'أهلًا، ';
 
-  // ---- Categories (campus-oriented, from the Figma IA) ----
   static const List<String> categoryList = [
     'كتب ومراجع',
     'أدوات مكتبية',
@@ -81,10 +71,8 @@ class AppStrings {
     'أخرى',
   ];
 
-  // ---- Conditions ----
   static const List<String> conditionList = ['جديد', 'كالجديد', 'جيد', 'مقبول'];
 
-  // ---- Listings ----
   static const String addListing = 'اعرض حاجة';
   static const String editListing = 'تعديل الإعلان';
   static const String listingTitle = 'اسم الحاجة';
@@ -108,7 +96,6 @@ class AppStrings {
   static const String wantsPrefix = 'عايز في المقابل: ';
   static const String addAtLeastOnePhoto = 'ضيف صورة واحدة على الأقل';
 
-  // ---- Swap requests ----
   static const String swapRequests = 'طلبات التبديل';
   static const String incoming = 'واصلة ليك';
   static const String outgoing = 'انت باعثها';
@@ -131,19 +118,16 @@ class AppStrings {
   static const String statusCompleted = 'تم التبديل';
   static const String statusCancelled = 'ملغي';
 
-  // ---- Chat ----
   static const String chats = 'المحادثات';
   static const String typeMessage = 'اكتب رسالة...';
   static const String chatHintAccepted = 'الشات بيفتح لما طلب التبديل يتقبل.';
 
-  // ---- Ratings ----
   static const String rateYourSwap = 'قيّم التبديل';
   static const String rateUserBody = 'إيه رأيك في التبديل مع الشخص ده؟';
   static const String submitRating = 'ابعت التقييم';
   static const String ratingsAndReviews = 'التقييمات والآراء';
   static const String writeCommentHint = 'اكتب تعليق قصير (اختياري)';
 
-  // ---- Favorites / search / filters ----
   static const String favorites = 'المفضلة';
   static const String filter = 'فلترة';
   static const String noResultsTitle = 'مفيش نتايج';
@@ -151,7 +135,6 @@ class AppStrings {
       'جرب كلمات تانية أو شيل الفلاتر، ممكن تلاقي حاجة شبهها.';
   static const String browseCategories = 'اتفرج على الأقسام';
 
-  // ---- Profile ----
   static const String profile = 'الحساب';
   static const String yourProfile = 'حسابك';
   static const String editProfile = 'تعديل الحساب';
@@ -162,13 +145,11 @@ class AppStrings {
   static const String logout = 'تسجيل الخروج';
   static const String notifications = 'الإشعارات';
 
-  // ---- Bottom navigation ----
   static const String navHome = 'الرئيسية';
   static const String navRequests = 'الطلبات';
   static const String navFavorites = 'المفضلة';
   static const String navProfile = 'حسابي';
 
-  // ---- Generic ----
   static const String save = 'حفظ';
   static const String cancel = 'إلغاء';
   static const String delete = 'حذف';
@@ -184,7 +165,6 @@ class AppStrings {
   static const String emptyChats = 'مفيش محادثات لسه';
   static const String emptyNotifications = 'مفيش إشعارات لسه';
 
-  // ---- Notifications (written by services) ----
   static const String notifNewRequestTitle = 'طلب تبديل جديد';
   static const String notifAcceptedTitle = 'طلبك اتقبل';
   static const String notifDeclinedTitle = 'طلبك اترفض';

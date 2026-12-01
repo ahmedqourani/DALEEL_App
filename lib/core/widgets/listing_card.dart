@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../models/listing.dart';
 import '../theme/app_theme.dart';
 
-/// Image-led card with separate, accessible favorite control.
 class ListingCard extends StatelessWidget {
   final Listing listing;
   final Object? heroTag;

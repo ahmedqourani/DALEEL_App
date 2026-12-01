@@ -1,0 +1,284 @@
+rules_version = '2';
+
+// Dalil - Firestore security rules.
+// Everything requires a signed-in user; users can only write their own data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profiles: anyone signed in can read; only the owner can write.
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.get('ratingCount', 0) == 0
+        && request.resource.data.get('ratingAvg', 0) == 0
+        && !('lastReviewId' in request.resource.data);
+      allow update: if request.auth != null && (
+        (request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'phone', 'bio', 'photoUrl', 'email', 'fcmTokens']))
+        || ratingUpdate(uid));
+      allow delete: if false;
+
+      // Public count proofs expose no request content or counterpart details.
+      match /completed_swaps/{requestId} {
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null
+          && request.resource.data.keys().hasOnly(['completed'])
+          && request.resource.data.completed == true
+          && participant(getAfter(/databases/$(database)/documents/swap_requests/$(requestId)).data)
+          && getAfter(/databases/$(database)/documents/swap_requests/$(requestId)).data.status == 'completed'
+          && uid in [getAfter(/databases/$(database)/documents/swap_requests/$(requestId)).data.ownerId,
+            getAfter(/databases/$(database)/documents/swap_requests/$(requestId)).data.requesterId];
+        allow delete: if false;
+      }
+      match /favorites/{listingId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /notifications/{id} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+          && request.resource.data.read == true;
+        allow create: if request.auth != null && notificationFor(uid);
+        allow delete: if false;
+      }
+    }
+
+    // A deterministic review is valid only for the other participant of
+    // a completed request, and only before this author has rated it.
+    function validReview(review, id) {
+      let swap = get(/databases/$(database)/documents/swap_requests/$(review.requestId)).data;
+      let after = getAfter(/databases/$(database)/documents/swap_requests/$(review.requestId)).data;
+      let owner = request.auth.uid == swap.ownerId;
+      return review.keys().hasAll(['requestId', 'targetUserId', 'authorId',
+          'authorName', 'rating', 'comment', 'createdAt'])
+        && review.keys().hasOnly(['requestId', 'targetUserId', 'authorId',
+          'authorName', 'rating', 'comment', 'createdAt'])
+        && review.authorId == request.auth.uid
+        && id == review.requestId + '_' + request.auth.uid
+        && swap.status == 'completed'
+        && (owner || request.auth.uid == swap.requesterId)
+        && review.targetUserId == (owner ? swap.requesterId : swap.ownerId)
+        && review.targetUserId != request.auth.uid
+        && review.rating is int && review.rating >= 1 && review.rating <= 5
+        && review.comment is string && review.comment.size() <= 2000
+        && review.authorName is string && review.authorName.size() <= 200
+        && review.createdAt == request.time
+        && (owner ? swap.ownerRated == false : swap.requesterRated == false)
+        && (owner ? after.ownerRated == true : after.requesterRated == true);
+    }
+
+    function correctAggregate(uid, review, reviewId) {
+      let before = get(/databases/$(database)/documents/users/$(uid)).data;
+      let after = getAfter(/databases/$(database)/documents/users/$(uid)).data;
+      let count = before.get('ratingCount', 0);
+      let average = before.get('ratingAvg', 0);
+      let expected = (average * count + review.rating) / (count + 1);
+      return after.diff(before).affectedKeys()
+          .hasOnly(['ratingAvg', 'ratingCount', 'lastReviewId'])
+        && count is int && count >= 0
+        && after.ratingCount == count + 1
+        && after.lastReviewId == reviewId
+        && after.ratingAvg is number
+        && after.ratingAvg >= expected - 0.000000001
+        && after.ratingAvg <= expected + 0.000000001;
+    }
+
+    function ratingUpdate(uid) {
+      let id = request.resource.data.lastReviewId;
+      let review = getAfter(/databases/$(database)/documents/reviews/$(id)).data;
+      return !exists(/databases/$(database)/documents/reviews/$(id))
+        && review.targetUserId == uid
+        && validReview(review, id)
+        && correctAggregate(uid, review, id);
+    }
+
+    function ratingFlag(requestId) {
+      let id = requestId + '_' + request.auth.uid;
+      let review = getAfter(/databases/$(database)/documents/reviews/$(id)).data;
+      return !exists(/databases/$(database)/documents/reviews/$(id))
+        && review.requestId == requestId
+        && review.authorId == request.auth.uid;
+    }
+
+    function notificationFor(uid) {
+      let data = request.resource.data;
+      let swap = getAfter(/databases/$(database)/documents/swap_requests/$(data.relatedId)).data;
+      return participant(swap)
+        && uid in [swap.ownerId, swap.requesterId]
+        && data.keys().hasOnly(['title', 'body', 'type', 'relatedId', 'read', 'createdAt'])
+        && data.title is string && data.body is string
+        && data.title.size() <= 500 && data.body.size() <= 4000
+        && data.read == false && data.createdAt == request.time
+        && ((data.type == 'review' && swap.status == 'completed')
+          || (data.type == 'request' && swap.status in ['pending', 'accepted', 'declined']));
+    }
+
+    function validChat(id) {
+      let data = request.resource.data;
+      let people = data.participantIds;
+      return people is list && people.size() == 2
+        && people[0] is string && people[1] is string
+        && people[0] != people[1] && request.auth.uid in people
+        && data.participantNames is map
+        && data.participantNames.keys().hasAll(people)
+        && data.participantNames.keys().hasOnly(people)
+        && data.lastMessage == ''
+        && ((data.requestId == ''
+            && (id == 'direct_' + people[0] + '_' + people[1]
+              || id == 'direct_' + people[1] + '_' + people[0]))
+          || (data.requestId == id && requestChat(id, people)));
+    }
+
+    function requestChat(id, people) {
+      let swap = get(/databases/$(database)/documents/swap_requests/$(id)).data;
+      return swap.status in ['accepted', 'completed']
+        && people.hasAll([swap.ownerId, swap.requesterId]);
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function participant(data) {
+      return signedIn() && (data.ownerId == request.auth.uid
+        || data.requesterId == request.auth.uid);
+    }
+
+    // Completion changes only status + its proof reference, never another
+    // owner's title, photos, ownership or other listing content.
+    function swapListing(id) {
+      let proofId = request.resource.data.completionRequestId;
+      let before = get(/databases/$(database)/documents/swap_requests/$(proofId)).data;
+      let after = getAfter(/databases/$(database)/documents/swap_requests/$(proofId)).data;
+      return signedIn()
+        && request.auth.uid == before.ownerId
+        && before.status in ['accepted', 'completed']
+        && after.status == 'completed'
+        && after.ownerId == before.ownerId
+        && after.requesterId == before.requesterId
+        && after.listingId == before.listingId
+        && after.offeredListingId == before.offeredListingId
+        && ((id == before.listingId && resource.data.ownerId == before.ownerId)
+          || (id == before.offeredListingId
+            && resource.data.ownerId == before.requesterId))
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'completionRequestId'])
+        && request.resource.data.status == 'swapped'
+        && (resource.data.status == 'available'
+          || (resource.data.status == 'swapped'
+            && (!('completionRequestId' in resource.data)
+              || resource.data.completionRequestId == proofId)));
+    }
+
+    function completedListing(id, uid, requestId) {
+      let listing = getAfter(/databases/$(database)/documents/listings/$(id)).data;
+      return listing.ownerId == uid && listing.status == 'swapped'
+        && listing.completionRequestId == requestId;
+    }
+
+    match /listings/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if signedIn() && (
+        (resource.data.ownerId == request.auth.uid
+          && request.resource.data.ownerId == resource.data.ownerId)
+        || swapListing(id));
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /swap_requests/{id} {
+      allow read: if participant(resource.data);
+      // Prevent a caller from inventing an accepted request, or offering an
+      // item belonging to somebody else, to gain write access to that item.
+      allow create: if signedIn()
+        && request.resource.data.requesterId == request.auth.uid
+        && request.resource.data.ownerId != request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.ownerRated == false
+        && request.resource.data.requesterRated == false
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.ownerId
+          == request.resource.data.ownerId
+        && (request.resource.data.offeredListingId == ''
+          || (request.resource.data.offeredListingId != request.resource.data.listingId
+            && get(/databases/$(database)/documents/listings/$(request.resource.data.offeredListingId)).data.ownerId
+              == request.auth.uid));
+      allow update: if participant(resource.data) && (
+        // Request participants and listing references remain immutable.
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && ((resource.data.status == 'pending'
+              && ((request.auth.uid == resource.data.ownerId
+                  && request.resource.data.status in ['accepted', 'declined'])
+                || (request.auth.uid == resource.data.requesterId
+                  && request.resource.data.status == 'cancelled')))
+            || (resource.data.status in ['accepted', 'completed']
+              && request.auth.uid == resource.data.ownerId
+              && request.resource.data.status == 'completed'
+              && completedListing(resource.data.listingId, resource.data.ownerId, id)
+              && (resource.data.offeredListingId == ''
+                || completedListing(resource.data.offeredListingId,
+                  resource.data.requesterId, id)))))
+        || (resource.data.status == 'completed'
+          && ratingFlag(id)
+          && ((request.auth.uid == resource.data.ownerId
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ownerRated'])
+              && request.resource.data.ownerRated == true)
+            || (request.auth.uid == resource.data.requesterId
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['requesterRated'])
+              && request.resource.data.requesterRated == true))));
+      allow delete: if false;
+    }
+
+    // Chats: only the two participants. get/list are split from create
+    // because reads use resource.data while writes use request.resource.data.
+    // The chat id equals the swap request id, so the app reads chats by
+    // document id (a query by requestId could never pass these rules).
+    match /chats/{chatId} {
+      allow get: if request.auth != null
+        && (!exists(/databases/$(database)/documents/chats/$(chatId))
+          || request.auth.uid in resource.data.participantIds);
+      // List queries must constrain participantIds with arrayContains -
+      // that is exactly how the chat list screen queries.
+      allow list: if request.auth != null
+        && request.auth.uid in resource.data.participantIds;
+      allow create: if request.auth != null && validChat(chatId);
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participantIds
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['lastMessage', 'lastMessageAt', 'lastSenderId'])
+        && (!('lastSenderId' in request.resource.data.diff(resource.data).affectedKeys())
+          || request.resource.data.lastSenderId == request.auth.uid);
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participantIds
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt is map
+        && request.resource.data.readAt.diff(resource.data.get('readAt', {})).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.readAt[request.auth.uid] is timestamp
+        && request.resource.data.readAt[request.auth.uid] <= request.time;
+
+      match /messages/{messageId} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participantIds;
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participantIds
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 10000
+          && request.resource.data.createdAt == request.time;
+      }
+    }
+
+    // Review creation, aggregate update and rated flag must commit together.
+    match /reviews/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && validReview(request.resource.data, id)
+        && correctAggregate(request.resource.data.targetUserId,
+          request.resource.data, id);
+      allow update, delete: if false;
+    }
+  }
+}

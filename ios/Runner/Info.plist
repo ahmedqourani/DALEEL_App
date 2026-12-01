@@ -74,5 +74,20 @@
 	<string>يستخدم دليل الكاميرا لتصوير الأغراض التي تريد مبادلتها وصورتك الشخصية.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>يستخدم دليل الصور لاختيار صور أغراض المبادلة وصورتك الشخصية.</string>
+	<key>GIDClientID</key>
+	<string>$(DALIL_GOOGLE_CLIENT_ID)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(DALIL_REVERSED_CLIENT_ID)</string>
+			</array>
+		</dict>
+	</array>
+	<key>FirebaseMessagingAutoInitEnabled</key>
+	<false/>
 </dict>
 </plist>

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:showcaseview/showcaseview.dart';
 
-/// Keys are owned by the shell, not by global widget instances.
 class DalilTour extends InheritedWidget {
   const DalilTour({
     super.key,

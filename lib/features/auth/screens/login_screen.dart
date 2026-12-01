@@ -10,11 +10,6 @@ import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../providers/auth_provider.dart';
 
-/// ---------------------------------------------------------------------------
-/// LoginScreen - email/password + Google sign-in, matching the Figma:
-/// logo, title, two white fields, "Forget password?", olive Log In button,
-/// "or", white Google button, sign-up link at the bottom.
-/// ---------------------------------------------------------------------------
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -51,8 +46,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _google() async {
     final auth = context.read<AuthProvider>();
-    // serverClientId is read from the centralized constant (see AppStrings
-    // docs/README): the Web client ID from google-services.json.
     final ok = await auth.signInWithGoogle(AppStrings.googleServerClientId);
     if (!mounted) return;
     if (ok) {
@@ -78,7 +71,6 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: AppSizes.xl),
-                // Small cream logo, like the splash.
                 Center(child: const DalilLogo(size: 84)),
                 const SizedBox(height: AppSizes.lg),
                 Text(
@@ -113,7 +105,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ? AppStrings.shortPassword
                       : null,
                 ),
-                // "Forget password?" link under the fields.
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -129,7 +120,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: _submit,
                 ),
                 const SizedBox(height: AppSizes.md),
-                // "or" divider.
                 Row(
                   children: [
                     const Expanded(child: Divider()),
@@ -159,7 +149,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   label: const Text(AppStrings.signInWithGoogle),
                 ),
                 const SizedBox(height: AppSizes.lg),
-                // Bottom link to sign up.
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

@@ -1,11 +1,11 @@
-// UI-only data contract. Replaced by production model in stage 06.
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Review {
   final String id;
   final String targetUserId;
   final String authorId;
   final String authorName;
-  final int rating; // 1-5 stars
+  final int rating;
   final String comment;
   final String requestId;
   final DateTime createdAt;
@@ -21,7 +21,19 @@ class Review {
     required this.createdAt,
   });
 
-
+  factory Review.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return Review(
+      id: doc.id,
+      targetUserId: d['targetUserId'] ?? '',
+      authorId: d['authorId'] ?? '',
+      authorName: d['authorName'] ?? '',
+      rating: d['rating'] ?? 0,
+      comment: d['comment'] ?? '',
+      requestId: d['requestId'] ?? '',
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
 
   Map<String, dynamic> toMap() => {
     'targetUserId': targetUserId,
@@ -30,7 +42,7 @@ class Review {
     'rating': rating,
     'comment': comment,
     'requestId': requestId,
-    'createdAt': createdAt,
+    'createdAt': Timestamp.fromDate(createdAt),
   };
 }
 
@@ -39,9 +51,9 @@ class AppNotification {
   final String title;
   final String body;
 
-    final String type;
+  final String type;
 
-    final String relatedId;
+  final String relatedId;
   final bool read;
   final DateTime createdAt;
 
@@ -55,5 +67,16 @@ class AppNotification {
     required this.createdAt,
   });
 
-
+  factory AppNotification.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return AppNotification(
+      id: doc.id,
+      title: d['title'] ?? '',
+      body: d['body'] ?? '',
+      type: d['type'] ?? '',
+      relatedId: d['relatedId'] ?? '',
+      read: d['read'] ?? false,
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
 }

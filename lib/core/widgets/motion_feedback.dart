@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-/// Visual feedback without adding a second gesture recognizer or tap callback.
-/// The child keeps its own semantics, disabled state and keyboard activation.
 class PressFeedback extends StatefulWidget {
   const PressFeedback({super.key, required this.child, this.enabled = true});
   final Widget child;
@@ -47,8 +45,6 @@ class _PressFeedbackState extends State<PressFeedback> {
   );
 }
 
-/// A scope owns the first nonempty snapshot's ids. Stream updates/reorders and
-/// scrolling never create another entrance wave. Offstage tabs wait until seen.
 class EntranceScope extends StatefulWidget {
   const EntranceScope({super.key, required this.child});
   final Widget child;

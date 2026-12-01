@@ -1,4 +1,4 @@
-// UI-only data contract. Replaced by production model in stage 06.
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AppUser {
   final String id;
@@ -8,7 +8,7 @@ class AppUser {
   final String bio;
   final String photoUrl;
 
-    final double ratingAvg;
+  final double ratingAvg;
   final int ratingCount;
 
   const AppUser({
@@ -22,9 +22,21 @@ class AppUser {
     this.ratingCount = 0,
   });
 
-  
+  factory AppUser.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return AppUser(
+      id: doc.id,
+      name: d['name'] ?? '',
+      email: d['email'] ?? '',
+      phone: d['phone'] ?? '',
+      bio: d['bio'] ?? '',
+      photoUrl: d['photoUrl'] ?? '',
+      ratingAvg: (d['ratingAvg'] ?? 0).toDouble(),
+      ratingCount: d['ratingCount'] ?? 0,
+    );
+  }
 
-    Map<String, dynamic> toMap() => {
+  Map<String, dynamic> toMap() => {
     'name': name,
     'email': email,
     'phone': phone,
@@ -34,7 +46,7 @@ class AppUser {
     'ratingCount': ratingCount,
   };
 
-    AppUser copyWith({
+  AppUser copyWith({
     String? name,
     String? phone,
     String? bio,
